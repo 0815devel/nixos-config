@@ -6,7 +6,6 @@
     ./zfs.nix
     ./users.nix
     ./packages.nix
-    #./legacy
     ./services
     ./firewall
     ./network
@@ -34,7 +33,7 @@
 
   system.autoUpgrade = {
     enable = true;
-    dates = "weekly";
+    dates = "daily";
     allowReboot = false;
     operation = "switch";
     flake = "/etc/nixos";
