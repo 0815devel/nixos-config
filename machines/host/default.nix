@@ -39,7 +39,6 @@
     flake = "/etc/nixos";
     flags = [
       "--recreate-lock-file"
-      "--commit-lock-file"
       "-L"
     ];
   };
