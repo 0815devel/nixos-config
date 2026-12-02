@@ -33,12 +33,13 @@
 
   system.autoUpgrade = {
     enable = true;
-    dates = "daily";
+    dates = "Tue,Fri 03:00";
     allowReboot = false;
     operation = "switch";
     flake = "/etc/nixos";
     flags = [
       "--recreate-lock-file"
+      "--commit-lock-file"
       "-L"
     ];
   };
