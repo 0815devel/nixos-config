@@ -38,9 +38,9 @@
     operation = "switch";
     flake = "/etc/nixos";
     flags = [
-      "--recreate-lock-file"
-      "--commit-lock-file"
-      "-L"
+      "--no-write-lock-file"
+      "--refresh"
+      "--print-build-logs"
     ];
   };
 
