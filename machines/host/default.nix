@@ -36,8 +36,9 @@
     dates = "Tue,Fri 03:00";
     allowReboot = false;
     operation = "switch";
-    flake = "/etc/nixos";
+    flake = "/etc/nixos#host";
     flags = [
+      "--recreate-lock-file"
       "--no-write-lock-file"
       "--refresh"
       "--print-build-logs"
