@@ -7,9 +7,7 @@ This repository contains my personal [NixOS](https://nixos.org) configuration, m
 ```
 .
 ├── flake.nix # Main flake definition
-├── flake.lock # Flake lockfile
 ├── machines/ # Physical machines
-├── microvm/ # MicroVM machines with services
 ├── profiles/ # Shared profiles for hosts and MicroVMs
 ```
 
@@ -23,8 +21,19 @@ Each machine has its own directory under `machines/`:
   - `firewall/` – Firewall rules (nftables)
     - `default.nix` - Main firewall config
     - `bridge.nix` - Marking NFS clients
-    - `filter.nix` - Filter rules
-    - `nat.nix` - NAT rules
+    - `input.nix` - Input rules
+    - `output.nix` - Output rules
+    - `forward.nix` - Forward rules
+    - `snat.nix` - Soruce NAT rules
+    - `dnat.nix` - Destination NAT rules
+  - `microvm/` - MicroVM machines with services
+    - `default.nix` – Managing all MicroVMs
+    - `network.nix` – Networking setup
+    - Each service has its own subdirectory with `default.nix` and `config.nix`:
+      - `reverse_proxy/` - Entry to the services
+      - `immich/` - Photos
+      - `jellyfin/` - Movies and Series
+      - `navidrome/` - Music
   - `network/` – Network configuration
     - `default.nix` - Host and domain name; sysctl forwarding
     - `interfaces.nix` - Interface and VLAN configuration
@@ -46,22 +55,10 @@ Each machine has its own directory under `machines/`:
   - `packages.nix` – Installed packages
   - `zfs.nix` – ZFS configuration
 
-### MicroVMs
-
-The `microvm/` directory contains services running in MicroVMs:
-
-- `default.nix` – Managing all MicroVMs
-- `network.nix` – Networking setup
-- Each service has its own subdirectory with `default.nix` and `config.nix`:
-  - `reverse_proxy/` - Entry to the services
-  - `immich/` - Photos
-  - `jellyfin/` - Movies and Series
-  - `navidrome/` - Music
-
 ### Profiles
 
-Shared configurations for different host types:
+Shared configurations for different host types located in `profiles/`:
 
-- `profiles/base/` – Base configuration (locale, hosts)
-- `profiles/microvm/` – MicroVM-specific roles
-- `profiles/nix/` - Nix configuration
+- `base/` – Base configuration (locale, hosts)
+- `microvm/` – MicroVM-specific roles
+- `nix/` - Nix configuration
