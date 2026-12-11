@@ -6,6 +6,9 @@
     vscode
     zed-editor
     vlc
+    picard
+    easytag
+    asunder
     gnumeric
     remmina
     virt-viewer
