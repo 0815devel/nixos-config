@@ -9,9 +9,9 @@
     ./services
     ./firewall
     ./network
+    ./microvm
     ../../profiles/base
     ../../profiles/nix
-    ../../microvm
   ];
 
   boot.loader = {
