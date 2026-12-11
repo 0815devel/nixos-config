@@ -39,8 +39,8 @@
     flake = "/etc/nixos#host";
     upgrade = false;
     flags = [
-      "--no-write-lock-file"
-      "--refresh"
+      "--recreate-lock-file"
+      "--commit-lock-file"
       "--print-build-logs"
     ];
   };
