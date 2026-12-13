@@ -39,7 +39,8 @@
     flake = "git+file:///etc/nixos#host";
     upgrade = false;
     flags = [
-      "--no-write-lock-file"
+      "--recreate-lock-file"
+      "--commit-lock-file"
       "--print-build-logs"
     ];
   };
