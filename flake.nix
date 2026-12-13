@@ -19,7 +19,7 @@
     {
       nixosConfigurations."host" = nixpkgs.lib.nixosSystem {
         inherit system;
-        specialArgs = { inherit inputs microvm; };
+        specialArgs = { inherit self inputs microvm; };
         modules = [ ./machines/host ];
       };
     };
