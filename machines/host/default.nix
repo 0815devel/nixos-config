@@ -36,7 +36,7 @@
     dates = "Tue,Fri 03:00";
     allowReboot = false;
     operation = "switch";
-    flake = "/etc/nixos#host";
+    flake = "git+file:///etc/nixos#host";
     upgrade = false;
     flags = [
       "--no-write-lock-file"
@@ -56,7 +56,7 @@
 
   programs.nix-ld.enable = true;
 
-  system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or "unknown";
+  system.configurationRevision = inputs.self.rev or "unknown";
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
