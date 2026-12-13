@@ -56,7 +56,7 @@
 
   programs.nix-ld.enable = true;
 
-  system.configurationRevision = self.rev or self.dirtyRev or "unknown";
+  system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or "unknown";
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
