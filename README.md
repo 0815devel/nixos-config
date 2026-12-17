@@ -24,8 +24,8 @@ Each machine has its own directory under `machines/`:
     - `input.nix` - Input rules
     - `output.nix` - Output rules
     - `forward.nix` - Forward rules
-    - `snat.nix` - Soruce NAT rules
-    - `dnat.nix` - Destination NAT rules
+    - `nat-soruce.nix` - Soruce NAT rules
+    - `nat-destination.nix` - Destination NAT rules
   - `microvm/` - MicroVM machines with services
     - `default.nix` – Managing all MicroVMs
     - `network.nix` – Networking setup
