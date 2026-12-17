@@ -36,7 +36,7 @@
     dates = "Tue,Fri 03:00";
     allowReboot = false;
     operation = "switch";
-    flake = "/etc/nixos#host";
+    flake = "git+file:///etc/nixos#host";
     upgrade = false;
     flags = [
       "--recreate-lock-file"
