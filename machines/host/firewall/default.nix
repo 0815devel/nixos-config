@@ -5,8 +5,8 @@
     ./input.nix
     ./output.nix
     ./forward.nix
-    ./dnat.nix
-    ./snat.nix
+    ./nat-destination.nix
+    ./nat-soruce.nix
     ./bridge.nix
   ];
 

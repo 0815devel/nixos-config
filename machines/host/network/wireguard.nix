@@ -84,6 +84,10 @@
       networkConfig = {
         ConfigureWithoutCarrier = true;
       };
+
+      linkConfig = {
+        RequiredForOnline = "no";
+      };
     };
 
 
@@ -96,6 +100,10 @@
 
       networkConfig = {
         ConfigureWithoutCarrier = true;
+      };
+
+      linkConfig = {
+        RequiredForOnline = "no";
       };
     };
   };
