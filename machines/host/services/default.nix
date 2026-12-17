@@ -9,5 +9,6 @@
     ./libvirt.nix
     ./nfs.nix
     ./avahi.nix
+    ./ntopng.nix
   ];
 }
