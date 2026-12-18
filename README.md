@@ -47,6 +47,7 @@ Each machine has its own directory under `machines/`:
     - `ddclient.nix` - DynDNS client
     - `dnsmasq.nix` - DHCP and DNS server
     - `nfs.nix` - Configuration of NFS exports
+    - `ntopng.nix` - Network traffic analysis
     - `ssh.nix` - SSH service
     - `libvirt.nix` - Legacy virtualization
     - `unbound.nix` - DNS server (soon)
