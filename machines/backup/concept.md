@@ -1,92 +1,93 @@
-# Syncoid Pull Backup — NixOS Configuration
+# Restic Backup — NixOS Configuration
+
+## Overview
+
+Restic-based backup between a client (`host`) and a backup server (`backup`).
+
+- The client defines which data to back up.
+- `/tank` is the backup source.
+- The backup server provides storage.
+- Restic handles encryption and deduplication.
+- The client can add backups but cannot delete existing ones.
+- Backup execution is currently manual.
+- No dependency on ZFS or any specific filesystem technology.
+- Automatic scheduling and server-controlled execution may be added later.
 
 ## Setup
 
-| System                    | Role                             |
-| ------------------------- | -------------------------------- |
-| `host`                    | Source                           |
-| `backup`                  | Backup server                    |
-| `tank`                    | ZFS pool on `host`               |
-| `syncoid`                 | Dedicated SSH/ZFS user and group |
-| `/run/secrets/ssh-privat` | SSH private key                  |
-
-The backup server pulls snapshots from `host`.
+| System | Role |
+|---|---|
+| `host` | Backup client |
+| `backup` | Backup server |
+| `/tank` | Backup source on `host` |
+| `/var/lib/restic` | Repository storage on `backup` |
+| `restic` | Backup engine |
+| `rest-server` | REST backend |
 
 ## Backup Server (`backup`)
 
+The backup server provides an append-only REST endpoint.
+
 ```nix
-services.syncoid = {
+services.restic.server = {
   enable = true;
-
-  user = "syncoid";
-  group = "syncoid";
-
-  sshKey = "/run/secrets/ssh-privat";
-
-  commonArgs = [
-    "--no-sync-snap"
-    "--no-rollback"
-  ];
-
-  localTargetAllow = [
-    "create"
-    "mount"
-    "receive"
-  ];
-
-  commands = {
-    "syncoid@host:tank".target = "tank";
-  };
+  listenAddress = "8000";
+  dataDir = "/var/lib/restic";
+  appendOnly = true;
+  privateRepos = true;
+  htpasswd-file = "/root/secrets/htpasswd";
 };
 ```
 
-## Source Server (`host`)
+The client can create backups but cannot delete existing repository data.
 
-Grant the `syncoid` user permission to send the ZFS dataset:
+The server retains administrative access for repository maintenance and retention management.
+
+## Client (`host`)
+
+The client backs up `/tank`.
+
+```nix
+{ config, pkgs, ... }:
+
+{
+  services.restic.backups.tank = {
+    paths = [ "/tank" ];
+    repository = "rest:http://backup:8000/host";
+    passwordFile = "/root/secrets/restic-password";
+    environmentFile = "/root/secrets/restic-rest.env";
+    initialize = false;
+    timerConfig = null;
+  };
+}
+```
+
+The service has no timer and is not started automatically.
+
+### Manual Execution
+
+Start a backup:
 
 ```bash
-sudo zfs allow -u syncoid send tank
+sudo systemctl start restic-backups-tank.service
 ```
 
-If holds are required:
+Check status and logs:
 
 ```bash
-sudo zfs allow -u syncoid send,hold tank
+systemctl status restic-backups-tank.service
+journalctl -u restic-backups-tank.service
 ```
 
-## Snapshot Policy
+## Repository
 
-### Source: `host`
+Initialize the repository once on the backup server:
 
-* Snapshots are managed independently.
-* Existing source retention policy remains unchanged.
-* Syncoid does not create synchronization snapshots.
-* Syncoid does not manage source snapshot retention.
+```bash
+export RESTIC_REPOSITORY=/var/lib/restic/host
+export RESTIC_PASSWORD_FILE=/root/secrets/restic-password
 
-### Backup: `backup`
-
-* Snapshots are managed independently.
-* Monthly snapshots are retained for 12 months.
-* Syncoid does not delete backup snapshots.
-* Syncoid does not roll back the backup dataset.
-* The backup server's snapshot retention is independent of the source.
-
-## Syncoid Behavior
-
-```text
-host:tank
-    │
-    │  SSH / syncoid
-    │
-    ▼
-backup:tank
+restic init
 ```
 
-* Pull missing snapshots from `host`.
-* Preserve existing snapshots on `backup`.
-* Transfer intermediate snapshots when required.
-* Never automatically delete backup snapshots.
-* Never automatically roll back the backup dataset.
-* Do not create additional synchronization snapshots on `host`.
-* Do not use `--no-stream`.
-* Do not use `--delete-target-snapshots`.
+The backup server uses administrative access for retention and maintenance.
